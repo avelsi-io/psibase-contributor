@@ -15,16 +15,8 @@ if ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
     exit 1
 fi
 
-version_in() {
-    local rev=$1
-    local -a matches=()
-    mapfile -t matches < <(git show "${rev}:.devcontainer/docker-compose.yml" | sed -n 's/^[[:space:]]*-[[:space:]]*PSIBASE_CONTRIBUTOR_VERSION=\([^[:space:]]*\).*/\1/p')
-    if [[ ${#matches[@]} -ne 1 ]]; then
-        echo "expected exactly one PSIBASE_CONTRIBUTOR_VERSION in .devcontainer/docker-compose.yml at ${rev}, found ${#matches[@]}" >&2
-        exit 1
-    fi
-    printf '%s\n' "${matches[0]}"
-}
+# shellcheck source=.github/version.sh
+source "$(dirname "${BASH_SOURCE[0]}")/version.sh"
 
 # Three-dot diff is this pull request's changes from the merge base with
 # the base branch tip, excluding commits that landed only on the base.
@@ -54,8 +46,8 @@ if [[ "$reopens_devcontainer" == false ]]; then
     exit 0
 fi
 
-base_version=$(version_in "$base")
-head_version=$(version_in HEAD)
+base_version=$(contributor_version_at "$base")
+head_version=$(contributor_version_at HEAD)
 
 unmet=()
 if [[ "$head_version" == "$base_version" ]]; then

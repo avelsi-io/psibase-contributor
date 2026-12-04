@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: shellcheck
-        run: shellcheck .devcontainer/custom-env.sh .devcontainer/init-agent-config.sh .github/require-version-bump.sh
+        run: shellcheck .devcontainer/custom-env.sh .devcontainer/init-agent-config.sh .github/version.sh .github/require-version-bump.sh .github/tag-release.sh
       - name: Build dev container
         run: npx --yes @devcontainers/cli@0.92.0 build --workspace-folder .
 

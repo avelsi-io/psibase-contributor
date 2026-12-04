@@ -16,3 +16,5 @@ jobs:
       - uses: actions/checkout@v7
       - name: shellcheck
         run: shellcheck .devcontainer/custom-env.sh .devcontainer/init-agent-config.sh
+      - name: Build dev container
+        run: npx --yes @devcontainers/cli@0.92.0 build --workspace-folder .
